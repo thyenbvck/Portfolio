@@ -8,7 +8,7 @@ const projects = [
     tags: ['React', 'TypeScript', 'TailwindCSS', 'Java Spring', 'Go', 'PostgreSQL', 'Docker', 'Kubernetes', 'Keycloak'],
     color: '#dbeafe',
     icon: '🤖',
-    live: 'https://mytms.duckdns.org',
+    live: 'http://mytms.duckdns.org/',
     period: 'Feb 2024 – Apr 2025',
     figma: null,
   },
@@ -22,6 +22,7 @@ const projects = [
     live: 'http://app-nfc.automationland.vn/',
     period: 'Sep 2024 – Dec 2024',
     figma: 'https://www.figma.com/design/sWB4cxcPtSXwL77MsNZu59/NFCPROJECT',
+    inProgress: true,
   },
 ]
 
@@ -80,7 +81,12 @@ export default function Projects() {
               </div>
 
               <div className={styles.cardBody}>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
+                <div className={styles.cardTitleRow}>
+                  <h3 className={styles.cardTitle}>{project.title}</h3>
+                  {project.inProgress && (
+                    <span className={styles.inProgressBadge}>In Development</span>
+                  )}
+                </div>
                 <p className={styles.cardDesc}>{project.description}</p>
 
                 <div className={styles.tags}>
